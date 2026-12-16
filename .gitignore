@@ -8,3 +8,6 @@ Cargo.lock
 #Microsoft Visual Code IDE
 /.vscode/
 
+
+#Microsoft Visual Studio IDE
+/.vs/
