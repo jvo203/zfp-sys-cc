@@ -48,7 +48,7 @@ fn main() {
     //build zfp with cc
     #[cfg(not(feature = "cuda"))]
     cc::Build::new()
-        .flag("-O3")
+        .opt_level(3)
         .include(format!("{}/include", src_dir))
         .files(src_files)
         .compile("zfp");
@@ -56,7 +56,7 @@ fn main() {
     //build zfp with cc with CUDA acceleration
     #[cfg(feature = "cuda")]
     cc::Build::new()
-        .flag("-O3")
+        .opt_level(3)
         .define("ZFP_WITH_CUDA", "ON")
         .cuda(true)
         .include(format!("{}/include", src_dir))
